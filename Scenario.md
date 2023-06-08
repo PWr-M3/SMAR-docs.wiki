@@ -4,7 +4,7 @@ Scenario describes how the measurement will be done, what devices it will use, a
 ## Script
 Script describes the behavior of the measurement. It is written in Python. For example:
 ```python
-defineParam(current)
+current = defineParam("current")
 
 for voltage in linear_sweep(min=0, max=100, step=1):
   cathode_PSU[0].voltage.set(voltage)            # Voltage is set instantaneously 
@@ -13,7 +13,7 @@ for voltage in linear_sweep(min=0, max=100, step=1):
 ```
 
 ```python
-defineParam(custom)
+custom = defineParam("custom")
 for voltage_1 in linear_sweep(min=0, max=100, step=1):
   for voltage_2 in linear_sweep(min=0, max=100, step=1):
     psu[0].voltage = voltage_1                      # nothing happens yet
@@ -38,7 +38,7 @@ device_name.parameter_name.save()
 ```
 Or:
 ```python
-defineParam(measured)
+measured = defineParam("measured")
 
 device_name.parameter_name = value
 device_name.parameter_name.set()
